@@ -2,7 +2,7 @@
 
 # Kanban com drag and drop
 
-[![Testes](https://github.com/NullVulp/kanban-board/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/kanban-board/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/kanban-board/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/kanban-board/actions/workflows/testes.yml)
 
 Quadro Kanban com **arrastar e soltar por mouse, toque e teclado** e **limite de trabalho em andamento (WIP)** por coluna. A ordem dos cartões fica salva no servidor (Node.js + SQLite), e duas pessoas editando o mesmo cartão ao mesmo tempo não se sobrescrevem.
 
