@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#efebe2" />
+    <meta name="description" content="Quadro Kanban com colunas, limite de trabalho em andamento e arrastar e soltar." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Kanban</title>
+  </head>
+  <body data-state="carregando">
+    <form class="keybar" id="keybar" hidden>
+      <label>Chave de acesso <input type="password" id="key" autocomplete="current-password" required /></label>
+      <button class="btn">Entrar</button>
+      <span class="muted" id="key-msg"></span>
+    </form>
+
+    <header class="top">
+      <div class="top__left">
+        <span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>
+        <label class="sr-only" for="board-select">Quadro</label>
+        <select id="board-select" class="board-select"></select>
+        <button type="button" class="btn btn--ghost btn--sm" id="new-board">Novo quadro</button>
+      </div>
+      <dl class="stats" id="stats" aria-label="Resumo do quadro"></dl>
+      <div class="top__right">
+        <label class="who">Você <select id="who"><option value="">—</option></select></label>
+        <button type="button" class="btn btn--ghost btn--sm" data-panel="atividade">Atividade</button>
+        <button type="button" class="btn btn--ghost btn--sm" data-panel="arquivo">Arquivo</button>
+        <button type="button" class="btn btn--ghost btn--sm" data-panel="configurar">Configurar</button>
+      </div>
+    </header>
+
+    <section class="filters" aria-label="Filtros">
+      <input type="search" id="q" placeholder="Filtrar cartões" aria-label="Filtrar cartões por texto" />
+      <div class="filters__labels" id="f-labels" role="group" aria-label="Filtrar por etiqueta"></div>
+      <select id="f-person" aria-label="Filtrar por responsável"><option value="">Todas as pessoas</option></select>
+      <label class="toggle"><input type="checkbox" id="f-late" /> Só atrasados</label>
+      <button type="button" class="link" id="f-clear" hidden>Limpar filtros</button>
+    </section>
+
+    <p id="dnd-help" class="sr-only">Enter abre o cartão. Espaço pega para mover; setas movem; Espaço solta; Esc cancela.</p>
+    <main class="board" id="board" aria-label="Quadro"></main>
+
+    <aside class="drawer" id="drawer" hidden aria-labelledby="drawer-title">
+      <div class="drawer__inner" id="drawer-body"></div>
+    </aside>
+    <aside class="panel" id="panel" hidden aria-labelledby="panel-title">
+      <header class="panel__head"><h2 id="panel-title"></h2><button type="button" class="icon" id="panel-close" aria-label="Fechar">×</button></header>
+      <div id="panel-body"></div>
+    </aside>
+
+    <div id="live" class="sr-only" aria-live="assertive"></div>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
